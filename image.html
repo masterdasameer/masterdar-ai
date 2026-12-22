@@ -1,0 +1,30 @@
+<!DOCTYPE html><html lang="bn"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link href="https://fonts.googleapis.com/css2?family=Baloo+Da+2:wght@700&family=Hind+Siliguri:wght@400;600&display=swap" rel="stylesheet"><link rel="stylesheet" href="home.css">
+<title>ছবি খোঁজা | মাস্টারদার AI</title></head><body><main>
+<a href="index.html">হোমে ফিরুন</a>
+<h1>ছবি খোঁজা</h1>
+<form class="search" id="form"><input id="q" placeholder="ইংরেজিতে লিখুন, যেমন: river" aria-label="ছবির বিষয়" required><button id="go">খুঁজুন</button></form>
+<div><button class="chip">coffee</button><button class="chip">river</button><button class="chip">school</button></div>
+<p id="status" role="status"></p><div class="gallery" id="gallery"></div>
+<footer>ছবি: <a href="https://unsplash.com/?utm_source=masterdar_ai&utm_medium=referral">Unsplash</a></footer>
+</main><script src="config.js"></script><script>
+const $ = id => document.getElementById(id);
+async function search(word) {
+  $("go").disabled = true; $("gallery").replaceChildren(); $("status").textContent = "খুঁজছি…";
+  try {
+    const res = await fetch(APP_CONFIG.IMAGE_URL + "?q=" + encodeURIComponent(word), { signal: AbortSignal.timeout(30000) });
+    if (!res.ok) throw new Error("HTTP " + res.status);
+    const { images = [] } = await res.json();
+    for (const src of images) {
+      const small = new URL(src); small.searchParams.set("w", "600"); small.searchParams.set("q", "75");
+      const a = document.createElement("a"); a.href = src; a.target = "_blank"; a.rel = "noopener";
+      const img = document.createElement("img"); img.src = small; img.alt = word; a.append(img);
+      $("gallery").append(a);
+    }
+    $("status").textContent = images.length ? "" : "ছবি পাওয়া যায়নি। অন্য শব্দ লিখুন।";
+  } catch (e) {
+    $("status").textContent = "ছবি আনা যায়নি (" + e.message + ")। n8n workflow Published আছে কি দেখুন।";
+  } finally { $("go").disabled = false; }
+}
+$("form").onsubmit = e => { e.preventDefault(); search($("q").value.trim()); };
+document.querySelectorAll(".chip").forEach(b => b.onclick = () => { $("q").value = b.textContent; search(b.textContent); });
+</script></body></html>

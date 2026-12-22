@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>মাস্টারদার AI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Da+2:wght@500;700&family=Hind+Siliguri:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="app-shell" id="appShell">
+
+  <section class="hero" id="heroSection">
+    <div class="hero-content">
+      <p class="hero-eyebrow">গ্রামের মাস্টারদা, এখন AI ইঞ্জিনিয়ার</p>
+      <h1 class="hero-title">মাস্টারদার AI</h1>
+      <p class="hero-desc">পৃথিবীর আবহাওয়া ও ইতিহাস — একটা AI agent-এর হাতে</p>
+      <button type="button" id="ctaBtn" class="cta-btn">কথা শুরু করুন ↓</button>
+    </div>
+  </section>
+
+  <section class="chat-section" id="chatSection">
+    <header class="chat-header">
+      <button type="button" id="backBtn" class="icon-btn" aria-label="উপরে ফিরে যান">↑</button>
+      <div>
+        <h2>মাস্টারদার AI</h2>
+        <p>পৃথিবীর আবহাওয়া ও ইতিহাস</p>
+      </div>
+    </header>
+
+    <main id="chatLog" class="chat-log" aria-live="polite">
+      <div class="bubble bubble--ai">
+        নমস্কার! আমি মাস্টারদার AI। আবহাওয়া বা ইতিহাস নিয়ে যা জানতে চান, জিজ্ঞাসা করুন।
+      </div>
+    </main>
+
+    <form id="chatForm" class="chat-input-bar">
+      <textarea id="userInput" rows="1" placeholder="এখানে লিখুন..." autocomplete="off" maxlength="500"></textarea>
+      <button type="submit" id="sendBtn" aria-label="পাঠান">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M3 12L21 3L14 21L11 13L3 12Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+        </svg>
+      </button>
+    </form>
+  </section>
+
+</div>
+
+<script src="config.js"></script>
+<script src="app.js"></script>
+<a href="index.html" style="position:fixed;top:8px;left:8px;z-index:99;background:#fff;color:#101b3a;padding:4px 12px;border-radius:20px;text-decoration:none">হোম</a>
+<script>const q=new URLSearchParams(location.search).get("q");if(q){const f=document.querySelector("textarea,input");if(f){f.value=q;f.focus();}}</script>
+</body>
+</html>

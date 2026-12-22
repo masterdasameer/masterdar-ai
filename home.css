@@ -1,0 +1,27 @@
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hind Siliguri",system-ui,sans-serif;color:#eaf0ff;line-height:1.6;min-height:100vh;background:radial-gradient(70% 50% at 10% 0,#3b2f86 0,transparent),radial-gradient(60% 50% at 100% 20%,#0d6b6a 0,transparent),#101b3a}
+main{max-width:1000px;margin:auto;padding:32px 18px}
+h1{font-family:"Baloo Da 2",sans-serif;font-size:clamp(2.6rem,10vw,5rem);line-height:1.15}
+.lead{max-width:34em;font-size:1.15rem;color:#c3cdf0}
+.flow{display:flex;align-items:center;margin:28px 0 36px;font-size:.9rem}
+.flow b{padding:8px 12px;border:1px solid #ffffff40;border-radius:12px;background:#ffffff14;white-space:nowrap}
+.flow i{flex:1;height:2px;min-width:8px;background:linear-gradient(90deg,#ffffff20 40%,#5ee6c5 50%,#ffffff20 60%) 0/200% 100%;animation:run 2s linear infinite}
+@keyframes run{to{background-position:-200% 0}}
+.grid{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));perspective:900px}
+.card{display:block;text-decoration:none;color:inherit;padding:24px;border-radius:24px;border:1px solid #ffffff30;border-top:4px solid var(--c);background:linear-gradient(150deg,#ffffff22,#ffffff08);box-shadow:0 24px 40px -20px #000a;backdrop-filter:blur(12px);transition:transform .25s}
+.card:hover,.card:focus-visible{transform:translateY(-6px) rotateX(4deg);outline:2px solid var(--c)}
+.card span{font-size:3rem}
+.card h2{font-size:1.5rem}
+.card strong{display:inline-block;margin-top:16px;padding:8px 18px;border-radius:30px;background:var(--c);color:#101b3a}
+footer{margin-top:40px;color:#aab6de}
+a{color:#5ee6c5}
+.search{display:flex;gap:8px;margin:20px 0 10px}
+input,button{font:inherit;border-radius:14px;border:0;padding:12px 16px}
+input{flex:1;min-width:0}
+button{background:#a99bff;color:#101b3a;font-weight:600;cursor:pointer}
+button:disabled{opacity:.5}
+.chip{background:#ffffff1c;color:#eaf0ff;padding:4px 14px;margin-right:6px}
+#status{margin:14px 0;min-height:1.6em}
+.gallery{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.gallery img{width:100%;height:300px;object-fit:cover;border-radius:18px;display:block}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}

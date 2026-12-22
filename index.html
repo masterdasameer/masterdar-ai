@@ -1,0 +1,15 @@
+<!DOCTYPE html><html lang="bn"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link href="https://fonts.googleapis.com/css2?family=Baloo+Da+2:wght@700&family=Hind+Siliguri:wght@400;600&display=swap" rel="stylesheet"><link rel="stylesheet" href="home.css">
+<title>মাস্টারদার AI | সমীরন গোস্বামী</title></head><body><main>
+<h1>মাস্টারদার AI</h1>
+<p class="lead">একজন শিক্ষকের AI শেখার কর্মশালা। প্রতিটি ব্লক নিজের হাতে বানানো একটি প্রকল্প।</p>
+<div class="flow" aria-label="প্রশ্ন থেকে উত্তরের পথ"><b>আপনি</b><i></i><b>Webhook</b><i></i><b>n8n</b><i></i><b>উত্তর</b></div>
+<div class="grid" id="grid"></div>
+<footer>বানিয়েছেন সমীরন গোস্বামী। <a href="https://github.com/masterdasameer/masterdar-ai">GitHub-এ কোড দেখুন</a></footer>
+</main><script src="config.js"></script><script>
+for (const p of APP_CONFIG.PROJECTS) {
+  const a = document.createElement("a");
+  a.className = "card"; a.href = p.link; a.style.setProperty("--c", p.color);
+  a.innerHTML = `<span>${p.icon}</span><h2>${p.title}</h2><p>${p.text}</p><strong>${p.action}</strong>`;
+  document.getElementById("grid").append(a);
+}
+</script></body></html>
