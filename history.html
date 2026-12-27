@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ইতিহাস | মাস্টারদার AI</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Da+2:wght@700&family=Hind+Siliguri:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="home.css">
+</head>
+<body>
+<main>
+<a href="index.html">হোমে ফিরুন</a>
+<h1>ইতিহাস</h1>
+
+<form class="search" id="form">
+  <input id="q" placeholder="আপনার প্রশ্ন লিখুন" aria-label="ইতিহাসের প্রশ্ন" maxlength="200" required>
+  <button id="go">খুঁজুন</button>
+</form>
+<div>
+  <button type="button" class="chip">পলাশীর যুদ্ধ কেন হয়েছিল?</button>
+  <button type="button" class="chip">ভাষা আন্দোলন কবে হয়?</button>
+</div>
+<p id="status" role="status" style="white-space:pre-wrap"></p>
+</main>
+
+<script src="config.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+const TYPE = "history";
+const prepare = question => question; // প্রশ্ন যেমন আছে তেমনই যাবে
+
+async function search(text) {
+  if (!text) return;
+  $("go").disabled = true;
+  $("status").textContent = "খুঁজছি…";
+  try {
+    const url = new URL(APP_CONFIG.WEBHOOK_URL);
+    url.searchParams.set("type", TYPE);
+    url.searchParams.set("q", prepare(text));
+    const res = await fetch(url, { signal: AbortSignal.timeout(APP_CONFIG.TIMEOUT_MS) });
+    if (!res.ok) throw new Error("HTTP " + res.status);
+    const data = await res.json();
+    $("status").textContent = (data.reply ?? "উত্তর পাওয়া যায়নি।").replaceAll("**", "");
+  } catch (e) {
+    $("status").textContent = "উত্তর আনা যায়নি (" + e.message + ")। আবার চেষ্টা করুন।";
+  } finally {
+    $("go").disabled = false;
+  }
+}
+
+$("form").onsubmit = e => {
+  e.preventDefault();
+  search($("q").value.trim());
+};
+document.querySelectorAll(".chip").forEach(chip => chip.onclick = () => {
+  if ($("go").disabled) return;
+  $("q").value = chip.textContent;
+  search(chip.textContent);
+});
+</script>
+</body>
+</html>

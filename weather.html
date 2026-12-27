@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>আবহাওয়া | মাস্টারদার AI</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Da+2:wght@700&family=Hind+Siliguri:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="home.css">
+<style>
+  .weather { max-width: 420px; padding: 22px; border-radius: 24px; border: 1px solid #ffffff30;
+             background: linear-gradient(150deg, #2f7fd6, #5a4fc4); box-shadow: 0 24px 40px -20px #000a; }
+  .weather.night { background: linear-gradient(150deg, #1d2b5c, #3b2a6b); }
+  .weather[hidden] { display: none; }
+  .place { font-weight: 600; font-size: 1.2rem; }
+  .now { display: flex; align-items: center; gap: 16px; margin: 6px 0; }
+  .icon { font-size: 4.5rem; line-height: 1.2; }
+  .desc { font-size: 1.3rem; }
+  .tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 12px; }
+  .tile { padding: 14px; border-radius: 18px; background: #ffffff24; text-align: center; }
+  .tile b { display: block; font-family: "Baloo Da 2", sans-serif; font-size: 2.2rem; line-height: 1.3; }
+</style>
+</head>
+<body>
+<main>
+<a href="index.html">হোমে ফিরুন</a>
+<h1>আবহাওয়া</h1>
+
+<form class="search" id="form">
+  <input id="q" placeholder="শহরের নাম লিখুন, যেমন: সিলেট" aria-label="শহরের নাম" maxlength="200" required>
+  <button id="go">খুঁজুন</button>
+</form>
+<div>
+  <button type="button" class="chip">ঢাকা</button>
+  <button type="button" class="chip">সিলেট</button>
+  <button type="button" class="chip">চট্টগ্রাম</button>
+  <button type="button" class="chip">রাজশাহী</button>
+</div>
+<p id="status" role="status" style="white-space:pre-wrap"></p>
+
+<section class="weather" id="card" aria-live="polite" hidden>
+  <p class="place" id="place"></p>
+  <div class="now">
+    <span class="icon" id="icon" aria-hidden="true"></span>
+    <p class="desc" id="desc"></p>
+  </div>
+  <div class="tiles">
+    <div class="tile">🌡️ তাপমাত্রা <b id="temp"></b></div>
+    <div class="tile">💧 আর্দ্রতা <b id="humidity"></b></div>
+  </div>
+</section>
+</main>
+
+<script src="config.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+const TYPE = "weather";
+
+// বাংলা নাম দিলে API-র জন্য ইংরেজি নাম
+const CITIES = {
+  "ঢাকা": "Dhaka", "চট্টগ্রাম": "Chittagong", "সিলেট": "Sylhet",
+  "রাজশাহী": "Rajshahi", "খুলনা": "Khulna", "বরিশাল": "Barisal",
+  "রংপুর": "Rangpur", "ময়মনসিংহ": "Mymensingh", "কুমিল্লা": "Comilla"
+};
+const clean = s => s.normalize("NFC"); // "য়" দুভাবে লেখা যায়, এক রূপে আনা
+
+function prepare(city) {
+  const found = Object.keys(CITIES).find(name => clean(name) === clean(city));
+  return found ? CITIES[found] : city;
+}
+
+// Open-Meteo-র weather code থেকে ছবি ও বাংলা বর্ণনা
+function describe(code, isDay) {
+  if (code === 0) return [isDay ? "☀️" : "🌙", "পরিষ্কার আকাশ"];
+  if (code === 1) return [isDay ? "🌤️" : "🌙", "প্রধানত পরিষ্কার"];
+  if (code === 2) return [isDay ? "⛅" : "☁️", "আংশিক মেঘলা"];
+  if (code === 3) return ["☁️", "মেঘাচ্ছন্ন"];
+  if (code === 45 || code === 48) return ["🌫️", "কুয়াশা"];
+  if (code >= 51 && code <= 57) return ["🌦️", "গুঁড়ি গুঁড়ি বৃষ্টি"];
+  if ((code >= 61 && code <= 67) || (code >= 80 && code <= 82)) return ["🌧️", "বৃষ্টি"];
+  if ((code >= 71 && code <= 77) || code === 85 || code === 86) return ["❄️", "তুষারপাত"];
+  if (code >= 95) return ["⛈️", "বজ্রঝড়"];
+  return ["🌡️", "অবস্থা জানা যায়নি"];
+}
+
+// সংখ্যাকে বাংলা অঙ্কে দেখানো
+const bn = n => n.toLocaleString("bn-BD", { maximumFractionDigits: 1 });
+
+function showCard(w) {
+  const [icon, desc] = describe(w.code, w.isDay);
+  $("place").textContent = w.city + ", " + w.country;
+  $("icon").textContent = icon;
+  $("desc").textContent = desc;
+  $("temp").textContent = bn(w.temp) + "°C";
+  $("humidity").textContent = bn(w.humidity) + "%";
+  $("card").classList.toggle("night", !w.isDay);
+  $("card").hidden = false;
+}
+
+async function search(text) {
+  if (!text) return;
+  $("go").disabled = true;
+  $("status").textContent = "খুঁজছি…";
+  $("card").hidden = true; // আগের শহরের card লুকানো
+  try {
+    const url = new URL(APP_CONFIG.WEBHOOK_URL);
+    url.searchParams.set("type", TYPE);
+    url.searchParams.set("q", prepare(text));
+    const res = await fetch(url, { signal: AbortSignal.timeout(APP_CONFIG.TIMEOUT_MS) });
+    if (!res.ok) throw new Error("HTTP " + res.status);
+    const data = await res.json();
+    if (data.weather) {
+      showCard(data.weather);
+      $("status").textContent = "";
+    } else {
+      $("status").textContent = data.reply ?? "উত্তর পাওয়া যায়নি।";
+    }
+  } catch (e) {
+    $("status").textContent = "উত্তর আনা যায়নি (" + e.message + ")। আবার চেষ্টা করুন।";
+  } finally {
+    $("go").disabled = false;
+  }
+}
+
+$("form").onsubmit = e => {
+  e.preventDefault();
+  search($("q").value.trim());
+};
+document.querySelectorAll(".chip").forEach(chip => chip.onclick = () => {
+  if ($("go").disabled) return;
+  $("q").value = chip.textContent;
+  search(chip.textContent);
+});
+</script>
+</body>
+</html>
