@@ -11,16 +11,19 @@ const $ = id => document.getElementById(id);
 async function search(word) {
   $("go").disabled = true; $("gallery").replaceChildren(); $("status").textContent = "খুঁজছি…";
   try {
-    const res = await fetch(APP_CONFIG.IMAGE_URL + "?q=" + encodeURIComponent(word), { signal: AbortSignal.timeout(30000) });
+    const url = new URL(APP_CONFIG.IMAGE_URL);
+    url.searchParams.set("type", "image");
+    url.searchParams.set("q", word);
+    const res = await fetch(url, { signal: AbortSignal.timeout(APP_CONFIG.TIMEOUT_MS) });
     if (!res.ok) throw new Error("HTTP " + res.status);
-    const { images = [] } = await res.json();
+    const { images = [], reply } = await res.json();
     for (const src of images) {
       const small = new URL(src); small.searchParams.set("w", "600"); small.searchParams.set("q", "75");
       const a = document.createElement("a"); a.href = src; a.target = "_blank"; a.rel = "noopener";
       const img = document.createElement("img"); img.src = small; img.alt = word; a.append(img);
       $("gallery").append(a);
     }
-    $("status").textContent = images.length ? "" : "ছবি পাওয়া যায়নি। অন্য শব্দ লিখুন।";
+    $("status").textContent = images.length ? "" : (reply ?? "ছবি পাওয়া যায়নি। অন্য শব্দ লিখুন।");
   } catch (e) {
     $("status").textContent = "ছবি আনা যায়নি (" + e.message + ")। n8n workflow Published আছে কি দেখুন।";
   } finally { $("go").disabled = false; }
