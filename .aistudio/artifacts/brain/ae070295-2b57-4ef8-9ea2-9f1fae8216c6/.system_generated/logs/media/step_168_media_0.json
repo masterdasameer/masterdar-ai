@@ -1,0 +1,615 @@
+{
+  "name": "Masterdar Hub",
+  "nodes": [
+    {
+      "parameters": {
+        "path": "masterdar",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        -208,
+        640
+      ],
+      "id": "eb9d83c9-28f0-48d1-83e6-f81b169d9313",
+      "name": "Webhook",
+      "webhookId": "629806e9-bcfb-48c3-be1c-d761d6b861d1"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Step A: URL থেকে আসা data নেওয়া\nconst query = $input.first().json.query ?? {};\n\n// Step B: পরিষ্কার করা\nconst type = String(query.type ?? '').trim().toLowerCase();\nconst q = String(query.q ?? '').trim();\nconst allowed = ['weather', 'history', 'image'];\n\n// Step C: কোন পথে যাবে ঠিক করা\nlet route = type;\nlet error = '';\n\nif (!allowed.includes(type)) {\n  route = 'invalid';\n  error = 'type হবে weather, history অথবা image';\n} else if (q === '') {\n  route = 'invalid';\n  error = 'q ফাঁকা রাখা যাবে না';\n} else if (q.length > 200) {\n  route = 'invalid';\n  error = 'প্রশ্ন ২০০ অক্ষরের মধ্যে লিখুন';\n}\n\n// Step D: পরের node-কে ফেরত দেওয়া\nreturn [{ json: { route, q, error } }];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        0,
+        640
+      ],
+      "id": "e05ba339-25a5-4e50-89ea-b6978c1e9a08",
+      "name": "Check Input"
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "5fe4d0b3-f2b2-50d0-9fa1-9058cd6a6be4",
+                    "leftValue": "={{ $json.route }}",
+                    "rightValue": "weather",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "weather"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "0c336545-49ba-577a-b22f-69283ee3de8f",
+                    "leftValue": "={{ $json.route }}",
+                    "rightValue": "history",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "history"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "301fed61-6b3f-5f63-a140-6026ea0658fe",
+                    "leftValue": "={{ $json.route }}",
+                    "rightValue": "image",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "image"
+            }
+          ]
+        },
+        "options": {
+          "fallbackOutput": "extra"
+        }
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.2,
+      "position": [
+        176,
+        608
+      ],
+      "id": "2a9bad86-0425-4299-bdca-2c3a006e3186",
+      "name": "Route"
+    },
+    {
+      "parameters": {
+        "url": "https://geocoding-api.open-meteo.com/v1/search",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "name",
+              "value": "={{ $json.q }}"
+            },
+            {
+              "name": "count",
+              "value": "1"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        672,
+        160
+      ],
+      "id": "e9d91e8e-9a36-4f61-b8b2-191650a18b2f",
+      "name": "Find City"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "62ff1dd1-1b81-582d-8406-b4b2d02c06c6",
+              "leftValue": "={{ $json.results?.[0]?.name }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "exists",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        928,
+        160
+      ],
+      "id": "342773be-535d-467c-845f-57858cd37e9e",
+      "name": "City Found?"
+    },
+    {
+      "parameters": {
+        "url": "https://api.open-meteo.com/v1/forecast",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "latitude",
+              "value": "={{ $json.results[0].latitude }}"
+            },
+            {
+              "name": "longitude",
+              "value": "={{ $json.results[0].longitude }}"
+            },
+            {
+              "name": "current",
+              "value": "temperature_2m,relative_humidity_2m,weather_code,is_day"
+            },
+            {
+              "name": "timezone",
+              "value": "auto"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1136,
+        48
+      ],
+      "id": "4331a7ff-6f6b-4cd3-b885-60b9d86b08fe",
+      "name": "Get Weather"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "1649fc9f-5699-5a57-bed2-198d350409ce",
+              "name": "reply",
+              "value": "={{ $('Find City').item.json.results[0].name }}, {{ $('Find City').item.json.results[0].country }}: {{ $json.current.temperature_2m }}°C, আর্দ্রতা {{ $json.current.relative_humidity_2m }}%",
+              "type": "string"
+            },
+            {
+              "id": "30f58397-b83e-4980-bfa4-26e5ff7c9838",
+              "name": "weather",
+              "value": "={{ {   city: $('Find City').item.json.results[0].name,   country: $('Find City').item.json.results[0].country,   temp: $json.current.temperature_2m,   humidity: $json.current.relative_humidity_2m,   code: $json.current.weather_code,   isDay: $json.current.is_day } }}",
+              "type": "object"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1360,
+        48
+      ],
+      "id": "df55c020-6363-4c47-81c1-293ed1ee398f",
+      "name": "Weather Reply"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "2e91010a-a175-5cb5-8b37-8fbd0d204cdb",
+              "name": "reply",
+              "value": "শহর খুঁজে পাইনি",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1136,
+        208
+      ],
+      "id": "bac6268f-1a53-4388-b44a-d73f043b4432",
+      "name": "City Missing"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "={{ $json.q }}",
+        "options": {
+          "systemMessage": "তুমি একজন ইতিহাসের শিক্ষক। সহজ বাংলায়, সর্বোচ্চ ১৫০ শব্দে উত্তর দাও। নিশ্চিত না হলে তা স্পষ্ট করে বলো, কোনো তারিখ বা ঘটনা বানাবে না। ইতিহাসের বাইরের প্রশ্ন বিনয়ের সঙ্গে ফিরিয়ে দাও।"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 1.9,
+      "position": [
+        688,
+        368
+      ],
+      "id": "f6e917b6-67da-4817-85d8-cdab55ada4d1",
+      "name": "Historian Agent"
+    },
+    {
+      "parameters": {
+        "modelName": "models/gemini-3.5-flash-lite",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1,
+      "position": [
+        688,
+        544
+      ],
+      "id": "531aa01a-e4ca-44d5-ae89-bda6f10ea3db",
+      "name": "Gemini Model",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "KBMrkk6xcnCXivMm",
+          "name": "Masterdar-AI"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "d6084a74-7e99-59bd-828e-ede150a92ea2",
+              "name": "reply",
+              "value": "={{ $json.output ?? 'History অংশ Step 2-এ চালু হবে' }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1136,
+        368
+      ],
+      "id": "782acc6c-3a8d-4cda-8e9a-9fbed1c37d47",
+      "name": "History Reply"
+    },
+    {
+      "parameters": {
+        "url": "https://api.unsplash.com/search/photos",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "query",
+              "value": "={{ $json.q }}"
+            },
+            {
+              "name": "per_page",
+              "value": "6"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        816,
+        656
+      ],
+      "id": "d9217e42-ab79-413a-af54-88925c61e3a7",
+      "name": "Search Images",
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "YDeciQaV7zbVJEt3",
+          "name": "Header Auth account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const results = $input.first().json.results;\n\nif (results === undefined) {\n  return [{ json: { reply: 'Image অংশ Step 3-এ চালু হবে' } }];\n}\n\nconst images = results.map(photo => photo.urls.regular);\n\nif (images.length === 0) {\n  return [{ json: { reply: 'কোনো ছবি পাওয়া যায়নি' } }];\n}\n\nreturn [{ json: { images } }];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1136,
+        656
+      ],
+      "id": "25663ff8-e878-4d90-ad44-78fe79043956",
+      "name": "Format Images"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "947ce97a-be48-5645-a240-a17280e6a49c",
+              "name": "reply",
+              "value": "={{ $json.error }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1136,
+        848
+      ],
+      "id": "0e4bc11b-b209-41d6-898f-08c291ee0d09",
+      "name": "Error Reply"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        1648,
+        496
+      ],
+      "id": "0a7d630f-8dcc-4711-8aa2-3985a7a03056",
+      "name": "Respond"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "Check Input",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check Input": {
+      "main": [
+        [
+          {
+            "node": "Route",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Route": {
+      "main": [
+        [
+          {
+            "node": "Find City",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Historian Agent",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Search Images",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Error Reply",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Find City": {
+      "main": [
+        [
+          {
+            "node": "City Found?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "City Found?": {
+      "main": [
+        [
+          {
+            "node": "Get Weather",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "City Missing",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Weather": {
+      "main": [
+        [
+          {
+            "node": "Weather Reply",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Gemini Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Historian Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Historian Agent": {
+      "main": [
+        [
+          {
+            "node": "History Reply",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Search Images": {
+      "main": [
+        [
+          {
+            "node": "Format Images",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Weather Reply": {
+      "main": [
+        [
+          {
+            "node": "Respond",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "City Missing": {
+      "main": [
+        [
+          {
+            "node": "Respond",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "History Reply": {
+      "main": [
+        [
+          {
+            "node": "Respond",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Format Images": {
+      "main": [
+        [
+          {
+            "node": "Respond",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Error Reply": {
+      "main": [
+        [
+          {
+            "node": "Respond",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": true
+  },
+  "versionId": "a3d57590-aff9-41b9-850c-ce9d5d5eb97b",
+  "meta": {
+    "instanceId": "bec150fe096a1264a2eb7added9c1e479dff79e3e60ef5eac30553be1e9fd13e"
+  },
+  "nodeGroups": [],
+  "id": "eHe7AWXcpcbItQHU",
+  "tags": []
+}
