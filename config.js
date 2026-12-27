@@ -2,7 +2,7 @@
 const N8N = "https://chinno-pothik.app.n8n.cloud/webhook/";
 window.APP_CONFIG = {
   WEBHOOK_URL: N8N + "masterdar",
-  IMAGE_URL: N8N + "image",
+  IMAGE_URL: N8N + "masterdar",
   TIMEOUT_MS: 90000,
   // নতুন হোমওয়ার্ক = এখানে একটি নতুন লাইন
   PROJECTS: [
