@@ -1,0 +1,355 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Hind Siliguri", "Bricolage Grotesque", sans-serif;
+  --font-sans: "Hind Siliguri", "DM Sans", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-canvas: var(--theme-canvas);
+  --color-surface: var(--theme-surface);
+  --color-surface-elevated: var(--theme-surface-elevated);
+  --color-surface-well: var(--theme-well);
+  --color-ink: var(--theme-ink);
+  --color-ink-secondary: var(--theme-ink-secondary);
+  --color-ink-muted: var(--theme-ink-muted);
+  --color-hairline: var(--theme-hairline);
+  --color-accent: var(--theme-accent);
+  --color-accent-deep: var(--theme-accent-deep);
+}
+
+/* Default Theme: Royal Midnight Navy & Volcano Gold (Inspired by Masterda Sameer's portrait) */
+:root,
+[data-theme="navy-gold"] {
+  --theme-canvas: #070e1d;
+  --theme-surface: #0f1d3a;
+  --theme-surface-elevated: #15284e;
+  --theme-well: #060b17;
+  --theme-ink: #f4f7fc;
+  --theme-ink-secondary: #c2cde0;
+  --theme-ink-muted: #93a3bf;
+  --theme-hairline: rgba(255, 255, 255, 0.1);
+  --theme-accent: #f5b82e;
+  --theme-accent-deep: #d9910e;
+  --theme-accent-ink: #0b1429;
+  --theme-orb-a: rgba(37, 99, 235, 0.24);
+  --theme-orb-b: rgba(245, 184, 46, 0.14);
+  --theme-card-top: rgba(22, 40, 80, 0.78);
+  --theme-card-bottom: rgba(11, 21, 44, 0.88);
+  --theme-header-bg: rgba(7, 14, 29, 0.78);
+  --theme-btn-grad-top: #f8c64e;
+  --theme-btn-grad-bottom: #e49f16;
+  --theme-sec-top: rgba(28, 49, 94, 0.9);
+  --theme-sec-bottom: rgba(15, 29, 60, 0.92);
+  --theme-shadow-color: rgba(2, 6, 18, 0.65);
+  color-scheme: dark;
+}
+
+/* Theme 2: Scholarly Deep Emerald & Warm Amber */
+[data-theme="emerald-amber"] {
+  --theme-canvas: #061512;
+  --theme-surface: #0c2621;
+  --theme-surface-elevated: #11332c;
+  --theme-well: #040f0c;
+  --theme-ink: #f2f8f6;
+  --theme-ink-secondary: #bdd2cb;
+  --theme-ink-muted: #8ea9a0;
+  --theme-hairline: rgba(255, 255, 255, 0.1);
+  --theme-accent: #f4b942;
+  --theme-accent-deep: #d49419;
+  --theme-accent-ink: #071915;
+  --theme-orb-a: rgba(16, 185, 129, 0.2);
+  --theme-orb-b: rgba(244, 185, 66, 0.14);
+  --theme-card-top: rgba(16, 48, 42, 0.8);
+  --theme-card-bottom: rgba(9, 28, 24, 0.9);
+  --theme-header-bg: rgba(6, 21, 18, 0.8);
+  --theme-btn-grad-top: #f8c654;
+  --theme-btn-grad-bottom: #e09b1c;
+  --theme-sec-top: rgba(22, 62, 54, 0.9);
+  --theme-sec-bottom: rgba(12, 34, 30, 0.92);
+  --theme-shadow-color: rgba(1, 10, 8, 0.68);
+  color-scheme: dark;
+}
+
+/* Theme 3: Obsidian Graphite & Electric Cobalt */
+[data-theme="obsidian-cobalt"] {
+  --theme-canvas: #090b10;
+  --theme-surface: #131720;
+  --theme-surface-elevated: #191f2b;
+  --theme-well: #06080c;
+  --theme-ink: #f4f6fa;
+  --theme-ink-secondary: #b9c1cf;
+  --theme-ink-muted: #8d97aa;
+  --theme-hairline: rgba(255, 255, 255, 0.095);
+  --theme-accent: #60a5fa;
+  --theme-accent-deep: #2563eb;
+  --theme-accent-ink: #061228;
+  --theme-orb-a: rgba(59, 130, 246, 0.2);
+  --theme-orb-b: rgba(148, 163, 184, 0.14);
+  --theme-card-top: rgba(26, 31, 42, 0.82);
+  --theme-card-bottom: rgba(14, 17, 24, 0.9);
+  --theme-header-bg: rgba(9, 11, 16, 0.8);
+  --theme-btn-grad-top: #60a5fa;
+  --theme-btn-grad-bottom: #2563eb;
+  --theme-sec-top: rgba(34, 40, 54, 0.92);
+  --theme-sec-bottom: rgba(19, 23, 32, 0.94);
+  --theme-shadow-color: rgba(0, 0, 0, 0.72);
+  color-scheme: dark;
+}
+
+/* Theme 4: Daylight Warm Ivory & Royal Navy (Crisp Light Mode) */
+[data-theme="ivory-light"] {
+  --theme-canvas: #f4f6fb;
+  --theme-surface: #ffffff;
+  --theme-surface-elevated: #eef2f9;
+  --theme-well: #ebeff7;
+  --theme-ink: #0d1b38;
+  --theme-ink-secondary: #394865;
+  --theme-ink-muted: #5b6b88;
+  --theme-hairline: rgba(13, 27, 56, 0.11);
+  --theme-accent: #1d4ed8;
+  --theme-accent-deep: #1e3a8a;
+  --theme-accent-ink: #ffffff;
+  --theme-orb-a: rgba(37, 99, 235, 0.12);
+  --theme-orb-b: rgba(245, 184, 46, 0.14);
+  --theme-card-top: rgba(255, 255, 255, 0.94);
+  --theme-card-bottom: rgba(245, 248, 254, 0.96);
+  --theme-header-bg: rgba(244, 246, 251, 0.86);
+  --theme-btn-grad-top: #2563eb;
+  --theme-btn-grad-bottom: #1d4ed8;
+  --theme-sec-top: #ffffff;
+  --theme-sec-bottom: #f1f5fb;
+  --theme-shadow-color: rgba(15, 28, 56, 0.12);
+  color-scheme: light;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--theme-canvas);
+    color: var(--theme-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: var(--theme-canvas);
+    color: var(--theme-ink);
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+    letter-spacing: -0.01em;
+  }
+
+  code, pre, .font-mono {
+    font-family: var(--font-mono);
+  }
+}
+
+/* Antigravity Ambient Drifting Spatial Orbs (GPU-composited transform only) */
+@keyframes antigravity-drift-a {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(32px, -28px, 0) scale(1.06);
+  }
+}
+
+@keyframes antigravity-drift-b {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(-28px, 24px, 0) scale(1.05);
+  }
+}
+
+@keyframes antigravity-float-card {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -7px, 0);
+  }
+}
+
+.orb-field {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.orb-a {
+  position: absolute;
+  top: -120px;
+  right: -80px;
+  width: 620px;
+  height: 620px;
+  border-radius: 9999px;
+  background: radial-gradient(circle, var(--theme-orb-a) 0%, transparent 68%);
+  filter: blur(28px);
+}
+
+.orb-b {
+  position: absolute;
+  top: 18%;
+  left: -140px;
+  width: 520px;
+  height: 520px;
+  border-radius: 9999px;
+  background: radial-gradient(circle, var(--theme-orb-b) 0%, transparent 70%);
+  filter: blur(32px);
+}
+
+[data-motion="smooth"] .orb-a {
+  animation: antigravity-drift-a 16s ease-in-out infinite;
+}
+
+[data-motion="smooth"] .orb-b {
+  animation: antigravity-drift-b 20s ease-in-out infinite;
+}
+
+[data-motion="smooth"] .float-pedestal {
+  animation: antigravity-float-card 8s ease-in-out infinite;
+}
+
+/* Frosted Spatial Header */
+.site-header-glass {
+  background: var(--theme-header-bg);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--theme-hairline);
+  box-shadow: 0 10px 30px -18px var(--theme-shadow-color);
+}
+
+/* Weightless Spatial Glass Panel */
+.surface-obsidian {
+  background: linear-gradient(180deg, var(--theme-card-top) 0%, var(--theme-card-bottom) 100%);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid var(--theme-hairline);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    0 24px 50px -24px var(--theme-shadow-color),
+    0 4px 12px -4px var(--theme-shadow-color);
+}
+
+.surface-obsidian-hover {
+  transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1), border-color 220ms ease, box-shadow 280ms ease;
+}
+
+.surface-obsidian-hover:hover {
+  transform: translate3d(0, -6px, 0);
+  border-color: var(--theme-accent);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.2),
+    0 34px 66px -22px var(--theme-shadow-color),
+    0 0 0 1px color-mix(in srgb, var(--theme-accent) 22%, transparent);
+}
+
+/* Signature Portrait Pedestal */
+.media-frame-portrait {
+  background: linear-gradient(160deg, var(--theme-card-top) 0%, var(--theme-card-bottom) 100%);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+  border: 1px solid color-mix(in srgb, var(--theme-accent) 45%, transparent);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.28),
+    0 34px 72px -24px var(--theme-shadow-color),
+    0 0 46px -22px color-mix(in srgb, var(--theme-accent) 40%, transparent);
+}
+
+/* Machined Recessed Well */
+.surface-well {
+  background: var(--theme-well);
+  border: 1px solid var(--theme-hairline);
+  box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.18);
+}
+
+[data-theme="ivory-light"] .surface-well {
+  box-shadow: inset 0 1px 3px rgba(15, 28, 56, 0.08);
+}
+
+/* Tactile Primary Button */
+.btn-anodized {
+  background: linear-gradient(180deg, var(--theme-btn-grad-top) 0%, var(--theme-btn-grad-bottom) 100%);
+  border: 1px solid color-mix(in srgb, var(--theme-btn-grad-top) 70%, white);
+  color: var(--theme-accent-ink);
+  font-weight: 600;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.45),
+    0 12px 28px -10px color-mix(in srgb, var(--theme-accent) 60%, transparent);
+  transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1), filter 160ms ease, box-shadow 180ms ease;
+}
+
+.btn-anodized:hover {
+  transform: translate3d(0, -1px, 0);
+  filter: brightness(1.06);
+}
+
+.btn-anodized:active {
+  transform: translate3d(0, 1px, 0);
+  filter: brightness(0.96);
+}
+
+/* Tactile Secondary Button */
+.btn-graphite {
+  background: linear-gradient(180deg, var(--theme-sec-top) 0%, var(--theme-sec-bottom) 100%);
+  border: 1px solid var(--theme-hairline);
+  color: var(--theme-ink);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    0 6px 16px -8px var(--theme-shadow-color);
+  transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1), border-color 180ms ease;
+}
+
+.btn-graphite:hover {
+  transform: translate3d(0, -1px, 0);
+  border-color: var(--theme-accent);
+}
+
+/* Raised Keycap Active Tab */
+.tab-keycap-active {
+  background: var(--theme-surface-elevated);
+  border: 1px solid color-mix(in srgb, var(--theme-accent) 45%, transparent);
+  color: var(--theme-ink);
+  box-shadow: 0 3px 10px -4px var(--theme-shadow-color);
+}
+
+/* Accent text helper that adapts cleanly to light and dark themes */
+.text-accent-themed {
+  color: var(--theme-accent);
+}
+
+.border-accent-themed {
+  border-color: var(--theme-accent);
+}
+
+/* Code terminal surface always stays crisp dark for readability */
+.code-screen {
+  background: #060b17;
+  color: #e2e8f4;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .orb-a,
+  .orb-b,
+  .float-pedestal {
+    animation: none !important;
+  }
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+  }
+}

@@ -1,0 +1,135 @@
+{
+  "name": "Masterdar AI — Weather & History (Sanitized Blueprint)",
+  "version": "1.0.0",
+  "sanitized": true,
+  "notes": "Blueprint export only. Contains zero API keys, tokens, or personal credentials. Recreate required credentials inside n8n before activation.",
+  "requiredCredentials": [
+    "Weather Provider API (optional)",
+    "Historical Archive API (optional)"
+  ],
+  "webhookPath": "masterdar-ai/weather-history",
+  "nodes": [
+    {
+      "id": "wh-trigger-01",
+      "name": "Webhook Trigger",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [220, 300],
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "masterdar-ai/weather-history",
+        "responseMode": "responseNode",
+        "options": {
+          "allowedOrigins": "*"
+        }
+      }
+    },
+    {
+      "id": "wh-validate-02",
+      "name": "Validate Input",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [440, 300],
+      "parameters": {
+        "jsCode": "const body = $input.first().json.body || $input.first().json;\nconst location = String(body.location || '').trim();\nconst date = String(body.date || '').trim();\nif (!location) {\n  return [{ json: { ok: false, error: 'Location is required.' } }];\n}\nreturn [{ json: { ok: true, location, date: date || new Date().toISOString().slice(0, 10) } }];"
+      }
+    },
+    {
+      "id": "wh-if-03",
+      "name": "Is Input Valid?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [660, 300],
+      "parameters": {
+        "conditions": {
+          "boolean": [
+            {
+              "value1": "={{ $json.ok }}",
+              "value2": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "wh-http-04",
+      "name": "Fetch Weather Data (Configure Credential)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4,
+      "position": [900, 220],
+      "parameters": {
+        "method": "GET",
+        "url": "https://api.example-weather-provider.invalid/forecast",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            { "name": "q", "value": "={{ $json.location }}" },
+            { "name": "date", "value": "={{ $json.date }}" }
+          ]
+        }
+      }
+    },
+    {
+      "id": "wh-format-05",
+      "name": "Format Response",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3,
+      "position": [1120, 220],
+      "parameters": {
+        "values": {
+          "boolean": [{ "name": "ok", "value": true }],
+          "string": [
+            { "name": "location", "value": "={{ $('Validate Input').item.json.location }}" },
+            { "name": "date", "value": "={{ $('Validate Input').item.json.date }}" }
+          ]
+        }
+      }
+    },
+    {
+      "id": "wh-respond-ok-06",
+      "name": "Respond Success",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1,
+      "position": [1340, 220],
+      "parameters": {
+        "respondWith": "json",
+        "responseCode": 200
+      }
+    },
+    {
+      "id": "wh-respond-err-07",
+      "name": "Respond Validation Error",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1,
+      "position": [900, 420],
+      "parameters": {
+        "respondWith": "json",
+        "responseCode": 400
+      }
+    }
+  ],
+  "connections": {
+    "Webhook Trigger": {
+      "main": [[{ "node": "Validate Input", "type": "main", "index": 0 }]]
+    },
+    "Validate Input": {
+      "main": [[{ "node": "Is Input Valid?", "type": "main", "index": 0 }]]
+    },
+    "Is Input Valid?": {
+      "main": [
+        [{ "node": "Fetch Weather Data (Configure Credential)", "type": "main", "index": 0 }],
+        [{ "node": "Respond Validation Error", "type": "main", "index": 0 }]
+      ]
+    },
+    "Fetch Weather Data (Configure Credential)": {
+      "main": [[{ "node": "Format Response", "type": "main", "index": 0 }]]
+    },
+    "Format Response": {
+      "main": [[{ "node": "Respond Success", "type": "main", "index": 0 }]]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  }
+}

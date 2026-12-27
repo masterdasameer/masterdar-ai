@@ -1,0 +1,223 @@
+{
+  "site": {
+    "brandBn": "মাস্টারদার AI",
+    "brandEn": "Masterdar AI",
+    "version": "1.0",
+    "dateBn": "২৩ ডিসেম্বর ২০২৬",
+    "dateEn": "23 December 2026",
+    "repositoryName": "masterdar-ai",
+    "stack": "HTML, CSS, JavaScript, Python, n8n"
+  },
+  "n8n": {
+    "baseUrl": "https://chinno-pothik.app.n8n.cloud/webhook/",
+    "webhookPath": "masterdar",
+    "timeoutMs": 90000
+  },
+  "profile": {
+    "nameBn": "সমীরন গোস্বামী (মাস্টারদা সমীর)",
+    "nameEn": "Masterda Sameer",
+    "email": "master.sameer.py@gmail.com",
+    "githubUrl": "https://github.com/masterdasameer/masterdar-ai",
+    "photoPath": "/assets/aistudio/930019621_1484065453789518_7543832815067901439_n_36f251df.jpg",
+    "photoAltBn": "মাস্টারদা সমীর — শিক্ষক, ডেভেলপার ও AI অটোমেশন নির্মাতা",
+    "photoAltEn": "Masterda Sameer — Teacher, Developer, and AI Automation Builder",
+    "motto": "Dream · Learn · Achieve",
+    "signatureProject": "Project Volcano — Build · Automate · Innovate",
+    "designationBn": "শিক্ষক · AI Automation ও n8n Workflow নির্মাতা · Python ডেভেলপার · Data Science (চলমান)",
+    "designationEn": "Teacher · AI Automation & n8n Workflow Builder · Python Developer · Data Science (In Progress)",
+    "kickerBn": "মাস্টারদা সমীর · একজন শিক্ষকের AI শেখার কর্মশালা",
+    "kickerEn": "Masterda Sameer · A Teacher's AI Automation Studio",
+    "headlineBn": "বাস্তব সমস্যার জন্য স্মার্ট AI ওয়ার্ফ্লো ও Python অটোমেশন তৈরি করি।",
+    "headlineEn": "Building smart AI workflows and Python automation for real-world problems.",
+    "hookBn": "প্রতিটি ব্লক নিজের হাতে বানানো একটি বাস্তব প্রকল্প। n8n ওয়ার্ফ্লো, Python স্ক্রিপ্ট ও নিরাপদ API পাইপলাইন দিয়ে আপনার সময় বাঁচাই, জটিল কাজ সহজ করি এবং ব্যবসার জন্য নির্ভরযোগ্য ডিজিটাল সমাধান গড়ে তুলি।",
+    "hookEn": "Every block is a hands-on project built from scratch. Using n8n workflows, Python scripts, and secure API pipelines, I save your time, simplify manual work, and deliver reliable automation.",
+    "focusAreasBn": [
+      "Python ও AI",
+      "n8n ওয়ার্ফ্লো",
+      "Machine Learning",
+      "Data Science",
+      "Bangladesh Education",
+      "Technology for Better Life"
+    ],
+    "focusAreasEn": [
+      "Python & AI",
+      "n8n Workflows",
+      "Machine Learning",
+      "Data Science",
+      "Bangladesh Education",
+      "Technology for Better Life"
+    ],
+    "skills": [
+      "n8n Workflows",
+      "Python Scripting",
+      "AI Agents & Gemini",
+      "REST APIs & Webhooks",
+      "Google Workspace",
+      "Notion & Airtable",
+      "Data Science Foundations",
+      "Static Web Hosting"
+    ]
+  },
+  "services": [
+    {
+      "id": "n8n-automation",
+      "titleBn": "n8n ওয়ার্ফ্লো অটোমেশন",
+      "titleEn": "n8n Workflow Automation",
+      "descBn": "পুনরাবৃত্ত ম্যানুয়াল কাজগুলো নিরাপদ webhook, Google Workspace, Notion, Airtable ও CRM-এর সাথে যুক্ত করে স্বয়ংক্রিয় করা।",
+      "descEn": "Automate repetitive tasks by connecting webhooks, Google Workspace, Notion, Airtable, and CRM apps securely."
+    },
+    {
+      "id": "python-ai-agents",
+      "titleBn": "Python স্ক্রিপ্ট ও AI এজেন্ট",
+      "titleEn": "Python Scripts & AI Agents",
+      "descBn": "কাস্টম ডেটা প্রসেসিং, ডকুমেন্ট বিশ্লেষণ, এবং Gemini/LLM ভিত্তিক সহায়ক চ্যাট এজেন্ট তৈরি ও রক্ষণাবেক্ষণ।",
+      "descEn": "Build custom data processing scripts, document workflows, and LLM-powered assistant agents tailored to your needs."
+    },
+    {
+      "id": "sanitized-blueprints",
+      "titleBn": "নিরাপদ API ও ব্লুপ্রিন্ট ডিজাইন",
+      "titleEn": "Secure API & Blueprint Architecture",
+      "descBn": "ব্রাউজারে কোনো API key প্রকাশ না করেই error handling, fallback ও সহজে স্থানান্তরযোগ্য sanitized JSON export।",
+      "descEn": "Deliver sanitized JSON exports with proper error handling and zero exposed API keys in frontend code."
+    }
+  ],
+  "marketplaceLinks": [
+    {
+      "id": "upwork",
+      "label": "Upwork",
+      "actionBn": "কাজ দিন",
+      "actionEn": "Hire Me",
+      "url": "https://www.upwork.com/"
+    },
+    {
+      "id": "fiverr",
+      "label": "Fiverr",
+      "actionBn": "অর্ডার করুন",
+      "actionEn": "Order Gig",
+      "url": "https://www.fiverr.com/"
+    },
+    {
+      "id": "github",
+      "label": "GitHub",
+      "actionBn": "ব্লুপ্রিন্ট দেখুন",
+      "actionEn": "View Code",
+      "url": "https://github.com/masterdasameer/masterdar-ai"
+    },
+    {
+      "id": "linkedin",
+      "label": "LinkedIn",
+      "actionBn": "সংযুক্ত হোন",
+      "actionEn": "Connect",
+      "url": "https://www.linkedin.com/"
+    }
+  ],
+  "projects": [
+    {
+      "id": "weather-history",
+      "title": "Weather",
+      "bengaliTitle": "আবহাওয়া",
+      "description": "Ask for current weather conditions in any city through a live chat assistant or sanitized n8n webhook.",
+      "bengaliDescription": "যেকোনো শহরের এখনকার আবহাওয়া জানুন — সরাসরি লাইভ চ্যাটে অথবা sanitized n8n webhook দিয়ে।",
+      "category": "Live Assistant",
+      "categoryBn": "লাইভ সহকারী",
+      "status": "in-progress",
+      "path": "./projects/weather-history/",
+      "workflowExportPath": "./workflows/masterdar-hub.json",
+      "publicWebhookUrl": "https://chinno-pothik.app.n8n.cloud/webhook/masterdar",
+      "githubUrl": "https://github.com/masterdasameer/masterdar-ai",
+      "httpMethod": "GET",
+      "hubType": "weather",
+      "quickPromptBn": "ঢাকার আবহাওয়া কেমন? সংক্ষেপে জানাও ও কীভাবে n8n দিয়ে লাইভ আবহাওয়া API যুক্ত করব বলো।",
+      "quickPromptEn": "How is weather typically fetched safely through an n8n webhook for cities like Dhaka?",
+      "requiredCredentials": [
+        "Open-Meteo (No key required)"
+      ],
+      "imageUrl": "/src/assets/images/project_weather_hyperreal_1797963767904.jpg",
+      "imageAlt": "নীলাভ গোধূলিতে গভীর সমুদ্রের ওপর ভারী মেঘ ভেদ করে নেমে আসা সূর্যরশ্মি",
+      "sampleRequest": {
+        "type": "weather",
+        "q": "Dhaka"
+      },
+      "sampleResponse": {
+        "reply": "Dhaka, Bangladesh: 24°C, আর্দ্রতা 58%",
+        "weather": {
+          "city": "Dhaka",
+          "country": "Bangladesh",
+          "temp": 24,
+          "humidity": 58,
+          "code": 1,
+          "isDay": 1
+        }
+      },
+      "readmeKey": "projects/weather-history/README.md",
+      "workflowKey": "workflows/masterdar-hub.json"
+    },
+    {
+      "id": "history-qa",
+      "title": "History Q&A",
+      "bengaliTitle": "ইতিহাস",
+      "description": "Explore historical events, dates, and influential figures with structured, easy-to-follow answers.",
+      "bengaliDescription": "ইতিহাসের গুরুত্বপূর্ণ ঘটনা, সাল এবং ব্যক্তিত্ব নিয়ে প্রশ্ন করুন সহজ ও গুছানো উত্তরের জন্য।",
+      "category": "Learning Module",
+      "categoryBn": "শিক্ষা মডিউল",
+      "status": "completed",
+      "path": "./projects/weather-history/",
+      "workflowExportPath": "./workflows/masterdar-hub.json",
+      "publicWebhookUrl": "https://chinno-pothik.app.n8n.cloud/webhook/masterdar",
+      "githubUrl": "https://github.com/masterdasameer/masterdar-ai",
+      "httpMethod": "GET",
+      "hubType": "history",
+      "quickPromptBn": "পলাশীর যুদ্ধ কেন হয়েছিল? মূল কারণ ও ফলাফল সহজ বাংলায় বুঝিয়ে দাও।",
+      "quickPromptEn": "Why did the Battle of Plassey happen? Summarize key causes and impact clearly.",
+      "requiredCredentials": [
+        "Google Gemini API (inside n8n)"
+      ],
+      "imageUrl": "/src/assets/images/hero_obsidian_studio_1797963767521.jpg",
+      "imageAlt": "অন্ধকার স্লেট ডেস্কে নোটবুক, কলম ও স্টুডিও লাইটিং",
+      "sampleRequest": {
+        "type": "history",
+        "q": "পলাশীর যুদ্ধ কেন হয়েছিল?"
+      },
+      "sampleResponse": {
+        "reply": "১৭৫৭ সালের ২৩ জুন পলাশীর যুদ্ধ বাংলার ইতিহাসে এক গুরুত্বপূর্ণ মোড়..."
+      },
+      "readmeKey": "projects/weather-history/README.md",
+      "workflowKey": "workflows/masterdar-hub.json"
+    },
+    {
+      "id": "image-search",
+      "title": "Image Search",
+      "bengaliTitle": "ছবি খোঁজা",
+      "description": "Type a keyword and retrieve clean image metadata routed securely through n8n without exposing API keys.",
+      "bengaliDescription": "একটি শব্দ লিখে ছবি খুঁজুন — API key ব্রাউজারে না রেখে নিরাপদ n8n পাইপলাইনের মাধ্যমে।",
+      "category": "Search & Media",
+      "categoryBn": "সার্চ ও মিডিয়া",
+      "status": "in-progress",
+      "path": "./projects/image-search/",
+      "workflowExportPath": "./workflows/masterdar-hub.json",
+      "publicWebhookUrl": "https://chinno-pothik.app.n8n.cloud/webhook/masterdar",
+      "githubUrl": "https://github.com/masterdasameer/masterdar-ai",
+      "httpMethod": "GET",
+      "hubType": "image",
+      "quickPromptBn": "n8n দিয়ে নিরাপদ Image Search ওয়ার্ফ্লো কীভাবে সাজাবো যাতে API key ব্রাউজারে প্রকাশ না পায়?",
+      "quickPromptEn": "How should I design a secure n8n Image Search workflow without exposing API keys?",
+      "requiredCredentials": [
+        "Unsplash API Header Auth (inside n8n)"
+      ],
+      "imageUrl": "/src/assets/images/project_image_search_hyperreal_1797963767881.jpg",
+      "imageAlt": "কালো স্লেট পাথরের ওপর মেশিনড সিলভার ক্যামেরা লেন্স ও আর্কাইভাল কন্টাক্ট শিট",
+      "sampleRequest": {
+        "type": "image",
+        "q": "Dhaka sunset"
+      },
+      "sampleResponse": {
+        "images": [
+          "https://images.unsplash.com/photo-example-1",
+          "https://images.unsplash.com/photo-example-2"
+        ]
+      },
+      "readmeKey": "projects/image-search/README.md",
+      "workflowKey": "workflows/masterdar-hub.json"
+    }
+  ]
+}

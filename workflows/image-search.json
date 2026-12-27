@@ -1,0 +1,128 @@
+{
+  "name": "Masterdar AI — Image Search (Sanitized Blueprint)",
+  "version": "1.0.0",
+  "sanitized": true,
+  "notes": "Blueprint export only. Contains zero API keys, tokens, or personal credentials. Attach Image Search Provider API credential inside n8n before activation.",
+  "requiredCredentials": [
+    "Image Search Provider API"
+  ],
+  "webhookPath": "masterdar-ai/image-search",
+  "nodes": [
+    {
+      "id": "is-trigger-01",
+      "name": "Webhook Trigger",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [220, 300],
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "masterdar-ai/image-search",
+        "responseMode": "responseNode",
+        "options": {
+          "allowedOrigins": "*"
+        }
+      }
+    },
+    {
+      "id": "is-validate-02",
+      "name": "Validate Search Query",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [440, 300],
+      "parameters": {
+        "jsCode": "const body = $input.first().json.body || $input.first().json;\nconst query = String(body.query || '').trim();\nconst limit = Math.min(Math.max(Number(body.limit) || 6, 1), 12);\nif (!query) {\n  return [{ json: { ok: false, error: 'Search query is required.' } }];\n}\nreturn [{ json: { ok: true, query, limit } }];"
+      }
+    },
+    {
+      "id": "is-if-03",
+      "name": "Is Query Valid?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [660, 300],
+      "parameters": {
+        "conditions": {
+          "boolean": [
+            {
+              "value1": "={{ $json.ok }}",
+              "value2": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "is-http-04",
+      "name": "Search Provider API (Attach Credential)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4,
+      "position": [900, 220],
+      "parameters": {
+        "method": "GET",
+        "url": "https://api.example-image-provider.invalid/search",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            { "name": "query", "value": "={{ $json.query }}" },
+            { "name": "per_page", "value": "={{ $json.limit }}" }
+          ]
+        }
+      }
+    },
+    {
+      "id": "is-normalize-05",
+      "name": "Normalize Safe Metadata",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [1120, 220],
+      "parameters": {
+        "jsCode": "const input = $input.first().json;\nconst results = Array.isArray(input.results) ? input.results.map(item => ({ title: item.title || 'Untitled', imageUrl: item.url || '', sourceName: item.source || '', sourceUrl: item.sourceUrl || '' })) : [];\nreturn [{ json: { ok: true, query: $('Validate Search Query').item.json.query, results } }];"
+      }
+    },
+    {
+      "id": "is-respond-ok-06",
+      "name": "Respond Success",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1,
+      "position": [1340, 220],
+      "parameters": {
+        "respondWith": "json",
+        "responseCode": 200
+      }
+    },
+    {
+      "id": "is-respond-err-07",
+      "name": "Respond Validation Error",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1,
+      "position": [900, 420],
+      "parameters": {
+        "respondWith": "json",
+        "responseCode": 400
+      }
+    }
+  ],
+  "connections": {
+    "Webhook Trigger": {
+      "main": [[{ "node": "Validate Search Query", "type": "main", "index": 0 }]]
+    },
+    "Validate Search Query": {
+      "main": [[{ "node": "Is Query Valid?", "type": "main", "index": 0 }]]
+    },
+    "Is Query Valid?": {
+      "main": [
+        [{ "node": "Search Provider API (Attach Credential)", "type": "main", "index": 0 }],
+        [{ "node": "Respond Validation Error", "type": "main", "index": 0 }]
+      ]
+    },
+    "Search Provider API (Attach Credential)": {
+      "main": [[{ "node": "Normalize Safe Metadata", "type": "main", "index": 0 }]]
+    },
+    "Normalize Safe Metadata": {
+      "main": [[{ "node": "Respond Success", "type": "main", "index": 0 }]]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  }
+}
